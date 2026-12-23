@@ -11,8 +11,8 @@ Documento base con el stack tecnológico, la gestión de contenido y el flujo de
 | **Contenido** | Archivos locales en Markdown (`src/content/projects/*.md`) con Content Collections |
 | **Imágenes** | Carpeta local `src/assets/` optimizada por Astro en build (WebP/AVIF responsive) |
 | **Videos (≤ 90 s)** | Cloudflare R2 (URL externa referenciada en el `.md`) |
-| **Formulario de contacto** | Cloudflare Pages Function (`functions/api/contact.ts`) + Resend |
-| **Hosting / Deploy** | Cloudflare Pages |
+| **Formulario de contacto** | Cloudflare Worker (`src/worker.ts` en `/api/contact`) + Resend |
+| **Hosting / Deploy** | Cloudflare Workers (Static Assets vía `wrangler.jsonc`) |
 | **Control de versiones** | Git + GitHub |
 
 ## 2. Gestión de contenido
@@ -34,9 +34,9 @@ Cada proyecto es un archivo `.md` que combina:
 
 ## 3. Formulario de contacto
 
-* **Endpoint:** Cloudflare Pages Function en `functions/api/contact.ts`.
+* **Endpoint:** Cloudflare Worker en `src/worker.ts` (`POST /api/contact`).
 * **Envío de correo:** Resend API (dominio verificado por DNS en Cloudflare).
-* **Configuración:** la API key de Resend y el correo destino se guardan como variables de entorno/secretos en Cloudflare Pages (nunca en el repositorio).
+* **Configuración:** la API key de Resend y el correo destino se guardan como variables de entorno/secretos en Cloudflare Workers (nunca en el repositorio).
 * **Protección básica contra spam:** campo honeypot oculto (y Cloudflare Turnstile si hace falta más adelante).
 
 ## 4. Cómo trabaja cada área
@@ -47,9 +47,9 @@ Cada proyecto es un archivo `.md` que combina:
 * **Despliegue:** Cloudflare Pages sirve los archivos estáticos desde su red CDN global.
 
 ### Backend
-* **Alcance mínimo:** no hay servidor tradicional ni base de datos. El único código de servidor es la **Cloudflare Pages Function** en `functions/api/contact.ts`.
-* **Funcionamiento:** recibe el `POST` del formulario, valida los campos básicos y el honeypot anti-spam, y llama a la API de **Resend** para enviar el correo.
-* **Secretos:** `RESEND_API_KEY` y el correo destino viven únicamente en las variables de entorno de Cloudflare Pages.
+* **Alcance mínimo:** no hay servidor tradicional ni base de datos. El único código de servidor es el **Cloudflare Worker** en `src/worker.ts` (`POST /api/contact`).
+* **Funcionamiento:** sirve los archivos estáticos de `dist/` vía Static Assets (`wrangler.jsonc`), recibe el `POST` del formulario en `/api/contact`, valida los campos básicos y el honeypot anti-spam, y llama a la API de **Resend** para enviar el correo.
+* **Secretos:** `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` viven únicamente en las variables de entorno/secretos de Cloudflare (y en `.dev.vars` para local).
 
 ### Dominios (DNS)
 * **Gestión centralizada en Cloudflare:** el dominio principal apunta a Cloudflare Pages (ej. `tudominio.com`).
