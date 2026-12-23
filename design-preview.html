@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System Preview — Portafolios 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --radius-none: 0px;
+        --radius-sm: 6px;
+        --radius-md: 8px;
+        --radius-lg: 12px;
+        --radius-xl: 16px;
+        --radius-full: 9999px;
+        --border-0: 0px;
+        --border-1: 1px;
+        --border-2: 2px;
+        --border-4: 4px;
+        --font-display: "Geist Pixel", monospace;
+        --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+        --font-mono: "Geist Mono", ui-monospace, monospace;
+        --text-display-xl: 5rem;
+        --text-display-lg: 4rem;
+        --text-h1: 3rem;
+        --text-h2: 2.25rem;
+        --text-h3: 1.5rem;
+        --text-h4: 1.25rem;
+        --text-body-lg: 1.125rem;
+        --text-body: 1rem;
+        --text-body-sm: 0.875rem;
+        --text-caption: 0.75rem;
+        --text-meta: 0.75rem;
+        --heading-transform: uppercase;
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-6: 1.5rem;
+        --space-8: 2rem;
+        --space-10: 2.5rem;
+        --space-12: 3rem;
+        --space-16: 4rem;
+        --space-20: 5rem;
+      }
+
+      /* Themes */
+      .theme-light {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-subtle: #f2f2f2;
+        --surface-inset: #ebebeb;
+        --surface-hover: #ececec;
+        --surface-accent: rgba(204, 61, 0, 0.08);
+        --surface-overlay: rgba(250, 250, 250, 0.85);
+        --border: #e5e5e5;
+        --border-strong: #cccccc;
+        --text: #111111;
+        --text-muted: #666666;
+        --accent: #cc3d00;
+        --accent-hover: #b33400;
+        --accent-contrast: #ffffff;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+
+      .theme-dark {
+        --bg: #0a0a0a;
+        --surface: #141414;
+        --surface-subtle: #1c1c1c;
+        --surface-inset: #0f0f0f;
+        --surface-hover: #1f1f1f;
+        --surface-accent: rgba(255, 106, 19, 0.12);
+        --surface-overlay: rgba(10, 10, 10, 0.85);
+        --border: #262626;
+        --border-strong: #3a3a3a;
+        --text: #f5f5f5;
+        --text-muted: #a3a3a3;
+        --accent: #ff6a13;
+        --accent-hover: #ff8533;
+        --accent-contrast: #0a0a0a;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.03);
+        --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background: #e5e5e5;
+        color: #111111;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 100vh;
+      }
+
+      @media (max-width: 960px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .panel {
+        background: var(--bg);
+        color: var(--text);
+        padding: 40px 32px;
+      }
+
+      .container {
+        max-width: 680px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+
+      /* Type helpers */
+      .text-display {
+        font-family: var(--font-display);
+        text-transform: var(--heading-transform);
+        margin: 0;
+      }
+
+      .text-heading {
+        font-family: var(--font-display);
+        text-transform: var(--heading-transform);
+        margin: 0;
+      }
+
+      .text-sans {
+        font-family: var(--font-sans);
+        margin: 0;
+      }
+
+      .text-mono {
+        font-family: var(--font-mono);
+        margin: 0;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-subtle);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: var(--accent);
+      }
+
+      .section-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+      }
+
+      /* Swatches */
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .swatch {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .swatch-color {
+        height: 44px;
+      }
+
+      .swatch-info {
+        padding: 8px 10px;
+      }
+
+      .swatch-name {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text);
+      }
+
+      .swatch-hex {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      /* Elevation & Radius demo */
+      .elevations {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .elev-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+      }
+
+      .radius-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .radius-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 12px 10px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .border-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .border-item {
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        padding: 12px 10px;
+        text-align: center;
+      }
+
+      /* Surfaces & dividers */
+      .surface-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .surface-item {
+        border: var(--border-1) solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px;
+      }
+
+      .divider-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .divider-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .divider-line {
+        width: 100%;
+        height: 0;
+        border: 0;
+      }
+
+      /* Non-pill tags */
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .tag-bracket {
+        font-family: var(--font-mono);
+        font-size: var(--text-meta);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+
+      .tag-bracket::before {
+        content: "[ ";
+        color: var(--accent);
+      }
+
+      .tag-bracket::after {
+        content: " ]";
+        color: var(--accent);
+      }
+
+      .tag-square {
+        font-family: var(--font-mono);
+        font-size: var(--text-meta);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 3px 8px;
+        border-radius: var(--radius-sm);
+        border: var(--border-1) solid var(--border);
+        background: var(--surface-subtle);
+        color: var(--text);
+      }
+
+      .tag-bar {
+        font-family: var(--font-mono);
+        font-size: var(--text-meta);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 3px 8px;
+        border-radius: var(--radius-none);
+        border-left: var(--border-2) solid var(--accent);
+        background: var(--surface-subtle);
+        color: var(--text);
+      }
+
+      .tag-marker {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: var(--text-meta);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text);
+      }
+
+      .tag-marker::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        background: var(--accent);
+        display: inline-block;
+      }
+
+      /* Social icons */
+      .social-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text);
+        text-decoration: none;
+        transition: color 150ms ease;
+      }
+
+      .social-link:hover {
+        color: var(--accent);
+      }
+
+      .social-link svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      .shadow-sm {
+        box-shadow: var(--shadow-sm);
+      }
+
+      .shadow-md {
+        box-shadow: var(--shadow-md);
+      }
+
+      /* Type scale table */
+      .type-scale {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 16px;
+        padding: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        overflow-x: auto;
+      }
+
+      .type-row {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .type-row:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .type-spec {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      /* Spacing bars */
+      .spacing-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .spacing-row {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .spacing-bar {
+        height: 12px;
+        background: var(--accent);
+        opacity: 0.85;
+        border-radius: 3px;
+      }
+
+      /* Accent strip */
+      .accent-samples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn-primary {
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        padding: 9px 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        background: var(--accent);
+        color: var(--accent-contrast);
+        box-shadow: var(--shadow-sm);
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        padding: 9px 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow-sm);
+        cursor: pointer;
+      }
+
+      .sample-link {
+        font-size: 14px;
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="split">
+      <!-- LIGHT THEME -->
+      <section class="panel theme-light" id="light-panel"></section>
+
+      <!-- DARK THEME -->
+      <section class="panel theme-dark" id="dark-panel"></section>
+    </main>
+
+    <template id="theme-template">
+      <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <span class="badge">
+            <span class="badge-dot"></span>
+            <span data-theme-label>Light Theme</span>
+          </span>
+          <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">
+            max-w-6xl · radius 8px
+          </span>
+        </header>
+
+        <!-- Typography -->
+        <div>
+          <div class="section-label">01 · Tipografía (base 16px · display-xl 5rem)</div>
+          <div class="type-scale">
+            <div class="type-row">
+              <span class="type-spec">--text-display-xl · 5rem / 80px · lh 1.00 · Geist Pixel</span>
+              <p class="text-display" style="font-size: var(--text-display-xl); line-height: 1">2027</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-display-lg · 4rem / 64px · lh 1.05 · Geist Pixel</span>
+              <p class="text-display" style="font-size: var(--text-display-lg); line-height: 1.05">Work</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-h1 · 3rem / 48px · lh 1.10 · Geist Pixel</span>
+              <p class="text-display" style="font-size: var(--text-h1); line-height: 1.1">Branding</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-h2 · 2.25rem / 36px · lh 1.15 · Geist Pixel</span>
+              <p class="text-display" style="font-size: var(--text-h2); line-height: 1.15">Diseño gráfico</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-h3 · 1.5rem / 24px · lh 1.25 · Geist Pixel · uppercase</span>
+              <p class="text-heading" style="font-size: var(--text-h3); line-height: 1.25">Título de proyecto</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-h4 · 1.25rem / 20px · lh 1.35 · Geist Pixel · uppercase</span>
+              <p class="text-heading" style="font-size: var(--text-h4); line-height: 1.35">Subtítulo de bloque</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-body-lg · 1.125rem / 18px · lh 1.55 · Geist</span>
+              <p class="text-sans" style="font-size: var(--text-body-lg); line-height: 1.55">Texto destacado o introducción breve de sección.</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-body · 1rem / 16px · lh 1.60 · Geist</span>
+              <p class="text-sans" style="font-size: var(--text-body); line-height: 1.6">Texto de lectura principal sobre superficie monótona con acento puntual.</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-body-sm · 0.875rem / 14px · lh 1.50 · Geist</span>
+              <p class="text-sans" style="font-size: var(--text-body-sm); line-height: 1.5; color: var(--text-muted)">Texto secundario para descripciones breves y apoyo.</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-caption · 0.75rem / 12px · lh 1.40 · Geist</span>
+              <p class="text-sans" style="font-size: var(--text-caption); line-height: 1.4; color: var(--text-muted)">Pie de foto o nota breve debajo de una imagen.</p>
+            </div>
+            <div class="type-row">
+              <span class="type-spec">--text-meta · 0.75rem / 12px · lh 1.40 · Geist Mono</span>
+              <p class="text-mono" style="font-size: var(--text-meta); line-height: 1.4; color: var(--text-muted)">DISEÑO GRÁFICO / BRANDING / 2027</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colors -->
+        <div>
+          <div class="section-label">02 · Color Tokens (95% neutral + acento naranja)</div>
+          <div class="swatches" data-swatches></div>
+        </div>
+
+        <!-- Radius & Shadows -->
+        <div>
+          <div class="section-label">03 · Escala de radius, borders y sombras suaves</div>
+          <div class="elevations">
+            <div class="elev-box shadow-sm">
+              <div class="text-mono" style="font-size: 11px; color: var(--text-muted)">--shadow-sm</div>
+              <div class="text-sans" style="font-size: 14px; margin-top: 6px; font-weight: 500">
+                Elevación base
+              </div>
+              <div class="text-mono" style="font-size: 11px; color: var(--text-muted); margin-top: 4px">
+                --radius-md (8px)
+              </div>
+            </div>
+            <div class="elev-box shadow-md">
+              <div class="text-mono" style="font-size: 11px; color: var(--text-muted)">--shadow-md</div>
+              <div class="text-sans" style="font-size: 14px; margin-top: 6px; font-weight: 500">
+                Elevación hover
+              </div>
+              <div class="text-mono" style="font-size: 11px; color: var(--text-muted); margin-top: 4px">
+                --radius-md (8px)
+              </div>
+            </div>
+          </div>
+          <div class="radius-grid">
+            <div class="radius-item" style="border-radius: var(--radius-none)">
+              <div class="text-mono" style="font-size: 11px">none</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">0px</div>
+            </div>
+            <div class="radius-item" style="border-radius: var(--radius-sm)">
+              <div class="text-mono" style="font-size: 11px">sm</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">6px</div>
+            </div>
+            <div class="radius-item" style="border-radius: var(--radius-md)">
+              <div class="text-mono" style="font-size: 11px">md (base)</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">8px</div>
+            </div>
+            <div class="radius-item" style="border-radius: var(--radius-lg)">
+              <div class="text-mono" style="font-size: 11px">lg</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">12px</div>
+            </div>
+            <div class="radius-item" style="border-radius: var(--radius-xl)">
+              <div class="text-mono" style="font-size: 11px">xl</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">16px</div>
+            </div>
+            <div class="radius-item" style="border-radius: var(--radius-full)">
+              <div class="text-mono" style="font-size: 11px">full</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">9999px</div>
+            </div>
+          </div>
+          <div class="border-list">
+            <div class="border-item" style="border: var(--border-0) solid var(--border); box-shadow: var(--shadow-sm)">
+              <div class="text-mono" style="font-size: 11px">border-0</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">0px</div>
+            </div>
+            <div class="border-item" style="border: var(--border-1) solid var(--border)">
+              <div class="text-mono" style="font-size: 11px">border-1</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">1px</div>
+            </div>
+            <div class="border-item" style="border: var(--border-2) solid var(--border)">
+              <div class="text-mono" style="font-size: 11px">border-2</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">2px</div>
+            </div>
+            <div class="border-item" style="border: var(--border-4) solid var(--border)">
+              <div class="text-mono" style="font-size: 11px">border-4</div>
+              <div class="text-mono" style="font-size: 10px; color: var(--text-muted)">4px</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accent check -->
+        <div>
+          <div class="section-label">04 · Uso del acento naranja</div>
+          <div class="accent-samples">
+            <button class="btn-primary" type="button">Acción primaria</button>
+            <button class="btn-secondary" type="button">Secundaria</button>
+            <a class="sample-link" href="#!">Link activo</a>
+          </div>
+          <p class="text-mono" data-contrast-note style="font-size: 11px; color: var(--text-muted); margin-top: 10px"></p>
+        </div>
+
+        <!-- Vertical rhythm -->
+        <div>
+          <div class="section-label">05 · Escala de spacing (base 4px)</div>
+          <div class="spacing-list">
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-1 · 4px</span>
+              <div class="spacing-bar" style="width: var(--space-1)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-2 · 8px</span>
+              <div class="spacing-bar" style="width: var(--space-2)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-3 · 12px</span>
+              <div class="spacing-bar" style="width: var(--space-3)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-4 · 16px</span>
+              <div class="spacing-bar" style="width: var(--space-4)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-6 · 24px</span>
+              <div class="spacing-bar" style="width: var(--space-6)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-8 · 32px</span>
+              <div class="spacing-bar" style="width: var(--space-8)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-10 · 40px</span>
+              <div class="spacing-bar" style="width: var(--space-10)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-12 · 48px</span>
+              <div class="spacing-bar" style="width: var(--space-12)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-16 · 64px</span>
+              <div class="spacing-bar" style="width: var(--space-16)"></div>
+            </div>
+            <div class="spacing-row">
+              <span class="text-mono" style="font-size: 11px; color: var(--text-muted)">--space-20 · 80px</span>
+              <div class="spacing-bar" style="width: var(--space-20)"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Surfaces & Dividers -->
+        <div>
+          <div class="section-label">06 · Surfaces y separadores</div>
+          <div class="surface-grid">
+            <div class="surface-item" style="background: var(--surface-inset)">
+              <div class="text-mono" style="font-size: 11px">--surface-inset</div>
+              <div class="text-sans" style="font-size: 12px; color: var(--text-muted); margin-top: 4px">Área hundida / media</div>
+            </div>
+            <div class="surface-item" style="background: var(--surface-hover)">
+              <div class="text-mono" style="font-size: 11px">--surface-hover</div>
+              <div class="text-sans" style="font-size: 12px; color: var(--text-muted); margin-top: 4px">Estado hover neutro</div>
+            </div>
+            <div class="surface-item" style="background: var(--surface-accent); border-color: var(--accent)">
+              <div class="text-mono" style="font-size: 11px; color: var(--accent)">--surface-accent</div>
+              <div class="text-sans" style="font-size: 12px; color: var(--text-muted); margin-top: 4px">Tinte sutil de acento</div>
+            </div>
+            <div class="surface-item" style="background: var(--surface-overlay); backdrop-filter: blur(8px)">
+              <div class="text-mono" style="font-size: 11px">--surface-overlay</div>
+              <div class="text-sans" style="font-size: 12px; color: var(--text-muted); margin-top: 4px">Header / backdrop blur</div>
+            </div>
+          </div>
+
+          <div class="divider-stack">
+            <div class="divider-row">
+              <span class="text-mono" style="font-size: 10px; color: var(--text-muted)">--divider (1px solid --border)</span>
+              <hr class="divider-line" style="border-top: var(--border-1) solid var(--border)" />
+            </div>
+            <div class="divider-row">
+              <span class="text-mono" style="font-size: 10px; color: var(--text-muted)">--border-strong (1px solid --border-strong)</span>
+              <hr class="divider-line" style="border-top: var(--border-1) solid var(--border-strong)" />
+            </div>
+            <div class="divider-row">
+              <span class="text-mono" style="font-size: 10px; color: var(--text-muted)">--divider-dashed (1px dashed --border-strong)</span>
+              <hr class="divider-line" style="border-top: var(--border-1) dashed var(--border-strong)" />
+            </div>
+            <div class="divider-row">
+              <span class="text-mono" style="font-size: 10px; color: var(--accent)">--divider-accent (2px solid --accent)</span>
+              <hr class="divider-line" style="border-top: var(--border-2) solid var(--accent)" />
+            </div>
+          </div>
+        </div>
+        <!-- Non-pill Tags -->
+        <div>
+          <div class="section-label">07 · Tags (no-pill)</div>
+          <div class="divider-stack" style="margin-top: 0">
+            <div class="divider-row">
+              <span class="text-mono" style="font-size: 10px; color: var(--text-muted)">Bracket</span>
+              <div class="tag-row">
+                <span class="tag-bracket">Branding</span>
+                <span class="tag-bracket">Diseño gráfico</span>
+                <span class="tag-bracket">Redes</span>
+              </div>
+            </div>
+            <div class="divider-row">
+              <span class="text-mono" style="font-size: 10px; color: var(--text-muted)">Cuadrada / técnica (--radius-sm · 6px)</span>
+              <div class="tag-row">
+                <span class="tag-square">Diseño web</span>
+                <span class="tag-square">Identidad</span>
+                <span class="tag-square">2027</span>
+              </div>
+            </div>
+            <div class="divider-row">
+              <span class="text-mono" style="font-size: 10px; color: var(--text-muted)">Barra lateral (acento)</span>
+              <div class="tag-row">
+                <span class="tag-bar">Motion graphics</span>
+                <span class="tag-bar">Fotografía</span>
+              </div>
+            </div>
+            <div class="divider-row">
+              <span class="text-mono" style="font-size: 10px; color: var(--text-muted)">Marcador cuadrado</span>
+              <div class="tag-row">
+                <span class="tag-marker">Figma</span>
+                <span class="tag-marker">Illustrator</span>
+                <span class="tag-marker">Astro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Social Icons -->
+        <div>
+          <div class="section-label">08 · Iconos de redes sociales</div>
+          <div class="social-row">
+            <a class="social-link" href="#!" aria-label="X" title="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a class="social-link" href="#!" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            </a>
+            <a class="social-link" href="#!" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a class="social-link" href="#!" aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script>
+      const tokens = {
+        light: {
+          label: "Light Theme",
+          contrastNote: "WCAG AA · #CC3D00 sobre #FAFAFA: 4.75:1 · #FFF sobre #CC3D00: 4.96:1",
+          swatches: [
+            ["--bg", "#FAFAFA"],
+            ["--surface", "#FFFFFF"],
+            ["--surface-subtle", "#F2F2F2"],
+            ["--border", "#E5E5E5"],
+            ["--text", "#111111"],
+            ["--text-muted", "#666666"],
+            ["--accent", "#CC3D00"],
+            ["--accent-hover", "#B33400"],
+            ["--accent-contrast", "#FFFFFF"],
+          ],
+        },
+        dark: {
+          label: "Dark Theme",
+          contrastNote: "WCAG AA · #FF6A13 sobre #0A0A0A: 6.90:1 · #0A0A0A sobre #FF6A13: 6.90:1",
+          swatches: [
+            ["--bg", "#0A0A0A"],
+            ["--surface", "#141414"],
+            ["--surface-subtle", "#1C1C1C"],
+            ["--border", "#262626"],
+            ["--text", "#F5F5F5"],
+            ["--text-muted", "#A3A3A3"],
+            ["--accent", "#FF6A13"],
+            ["--accent-hover", "#FF8533"],
+            ["--accent-contrast", "#0A0A0A"],
+          ],
+        },
+      };
+
+      const tpl = document.getElementById("theme-template");
+      for (const [key, data] of Object.entries(tokens)) {
+        const panel = document.getElementById(`${key}-panel`);
+        const clone = tpl.content.cloneNode(true);
+        clone.querySelector("[data-theme-label]").textContent = data.label;
+        clone.querySelector("[data-contrast-note]").textContent = data.contrastNote;
+        const swatchesEl = clone.querySelector("[data-swatches]");
+        for (const [name, hex] of data.swatches) {
+          const card = document.createElement("div");
+          card.className = "swatch";
+          card.innerHTML = `
+            <div class="swatch-color" style="background:${hex}"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">${name}</div>
+              <div class="swatch-hex">${hex}</div>
+            </div>`;
+          swatchesEl.appendChild(card);
+        }
+        panel.appendChild(clone);
+      }
+    </script>
+  </body>
+</html>
