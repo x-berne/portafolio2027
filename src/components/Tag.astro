@@ -1,0 +1,51 @@
+---
+interface Props {
+  variant?: "bracket" | "square" | "bar" | "marker";
+  class?: string;
+}
+
+const { variant = "square", class: className = "" } = Astro.props;
+---
+
+{
+  variant === "bracket" && (
+    <span
+      class={`font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] uppercase tracking-[0.04em] text-[var(--text-muted)] ${className}`}
+    >
+      <span class="text-[var(--accent)]">[ </span>
+      <slot />
+      <span class="text-[var(--accent)]"> ]</span>
+    </span>
+  )
+}
+
+{
+  variant === "square" && (
+    <span
+      class={`inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] uppercase tracking-[0.04em] text-[var(--text)] ${className}`}
+    >
+      <slot />
+    </span>
+  )
+}
+
+{
+  variant === "bar" && (
+    <span
+      class={`inline-flex items-center border-l-2 border-[var(--accent)] bg-[var(--surface-subtle)] px-2 py-0.5 font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] uppercase tracking-[0.04em] text-[var(--text)] ${className}`}
+    >
+      <slot />
+    </span>
+  )
+}
+
+{
+  variant === "marker" && (
+    <span
+      class={`inline-flex items-center gap-1.5 font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] uppercase tracking-[0.04em] text-[var(--text)] ${className}`}
+    >
+      <span class="inline-block h-[5px] w-[5px] bg-[var(--accent)]" aria-hidden="true" />
+      <slot />
+    </span>
+  )
+}

@@ -163,9 +163,9 @@ Kit de isologos SVG sueltos (sin caja, sin texto), `20px × 20px`, color `--text
 Especificación base de los componentes (sin `ThemeToggle` por ahora; el tema sigue `prefers-color-scheme`):
 
 ### Navegación y layout
-* **`Header`:** logo de estrella a la izquierda + links ancla a `About`, `Projects` y `Contact` a la derecha. Fondo `--surface-overlay` con blur sutil y separador inferior `--divider`.
-* **`Footer`:** basado en `refe_footer.png`:
-  * Trazo decorativo centrado arriba (línea con rulos/ondulada en SVG, adaptada a la paleta neutral / `--accent`).
+* **`Header`:** logo de estrella de 7 puntas a la izquierda + links ancla a `About`, `Projects` y `Contact` a la derecha. Fondo `--surface-overlay` con blur sutil y separador inferior `--divider`.
+* **`Footer`:** basado en la estructura de `refe_footer.png` pero usando los separadores del sistema:
+  * Separador superior (`--divider-accent` / `--divider`).
   * Debajo, **3 columnas centradas** (`grid-cols-1 md:grid-cols-3`): cada una con un isologo monocromático arriba + texto breve (1–2 líneas) y enlace subrayado (hover en `--accent`).
 
 ### UI base

@@ -1,27 +1,172 @@
 ---
-import "../styles/global.css";
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import { SECCIONES } from "../content.config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Tag from "../components/Tag.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import VideoPlayer from "../components/VideoPlayer.astro";
+import ContactForm from "../components/ContactForm.astro";
+import perfilImg from "../assets/perfil.png";
+
+const allProjects = await getCollection("projects");
+const projectsBySection = await Promise.all(
+  SECCIONES.map(async (seccion) => {
+    const items = allProjects.filter((p) => p.data.seccion === seccion);
+    const rendered = await Promise.all(
+      items.map(async (entry) => ({
+        entry,
+        ...(await render(entry)),
+      })),
+    );
+    return { seccion, items: rendered };
+  }),
+);
+
+const skills = [
+  "Diseño gráfico",
+  "Redes sociales",
+  "Diseño web",
+  "Branding",
+  "Motion graphics",
+  "Fotografía",
+];
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portafolios 2027</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Geist:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="min-h-screen antialiased">
-    <main class="mx-auto max-w-6xl px-5 sm:px-6 md:px-10 py-12 md:py-16">
-      <h1
-        style="font-family: var(--font-display); font-size: var(--text-display-xl); line-height: 1; text-transform: var(--heading-transform);"
+<BaseLayout title="Portafolios 2027">
+  <Header />
+
+  <main>
+    <!-- ABOUT -->
+    <section
+      id="about"
+      class="mx-auto max-w-6xl px-5 py-12 sm:px-6 md:px-10 md:py-16"
+    >
+      <div class="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
+        <div
+          class="h-28 w-28 overflow-hidden rounded-full border-2 border-[var(--accent)] bg-[var(--surface-subtle)] shadow-[var(--shadow-sm)]"
+        >
+          <Image
+            src={perfilImg}
+            alt="Foto de perfil"
+            width={224}
+            height={224}
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <h1
+          class="font-[family-name:var(--font-display)] text-[length:var(--text-display-xl)] leading-[1] uppercase text-[var(--text)]"
+        >
+          Portafolios 2027
+        </h1>
+
+        <p
+          class="text-[length:var(--text-body-lg)] leading-[1.55] text-[var(--text-muted)]"
+        >
+          Breve presentación personal sobre tu trabajo en diseño gráfico, redes
+          sociales, diseño web y branding.
+        </p>
+
+        <hr class="my-2 w-full border-0 border-t border-dashed border-[var(--border-strong)]" />
+
+        <!-- Skills -->
+        <div class="flex flex-col items-center gap-3">
+          <h2
+            class="font-[family-name:var(--font-display)] text-[length:var(--text-h3)] leading-[1.25] uppercase text-[var(--text)]"
+          >
+            Skills
+          </h2>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            {skills.map((skill) => <Tag variant="square">{skill}</Tag>)}
+          </div>
+        </div>
+      </div>
+
+      <!-- Experiencia -->
+      <div
+        class="mt-12 border-t border-[var(--border)] pt-8 md:mt-14 md:pt-10"
       >
-        Portafolios 2027
-      </h1>
-    </main>
-  </body>
-</html>
+        <div class="grid grid-cols-4 gap-4 md:grid-cols-8 md:gap-5 lg:grid-cols-12 lg:gap-6">
+          <div class="col-span-4 md:col-span-8 lg:col-span-4">
+            <h2
+              class="font-[family-name:var(--font-display)] text-[length:var(--text-h3)] leading-[1.25] uppercase text-[var(--text)]"
+            >
+              Experiencia
+            </h2>
+          </div>
+          <div class="col-span-4 flex flex-col gap-4 md:col-span-8 lg:col-span-8">
+            <p class="text-[length:var(--text-body)] leading-[1.6] text-[var(--text-muted)]">
+              Espacio reservado para tu recorrido y experiencia destacada.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section
+      id="projects"
+      class="border-t border-[var(--border)]"
+    >
+      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-6 md:px-10 md:py-16">
+        <SectionHeading title="Projects" />
+
+        {
+          allProjects.length === 0 ? (
+            <p class="rounded-[var(--radius-md)] border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-6 font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] text-[var(--text-muted)]">
+              Aún no hay proyectos cargados en src/content/projects/.
+            </p>
+          ) : (
+            <div class="flex flex-col gap-12 md:gap-16">
+              {projectsBySection
+                .filter((group) => group.items.length > 0)
+                .map((group) => (
+                  <div class="flex flex-col gap-6">
+                    <h2 class="border-b border-[var(--border)] pb-3 font-[family-name:var(--font-display)] text-[length:var(--text-h2)] leading-[1.15] uppercase text-[var(--text)]">
+                      {group.seccion}
+                    </h2>
+
+                    <div class="grid grid-cols-4 gap-4 md:grid-cols-8 md:gap-5 lg:grid-cols-12 lg:gap-6">
+                      {group.items.map(({ entry, Content }) => (
+                        <>
+                          <ProjectCard
+                            titulo={entry.data.titulo}
+                            tags={entry.data.tags}
+                            imagen={entry.data.imagen}
+                          >
+                            <Content />
+                          </ProjectCard>
+                          {entry.data.video && (
+                            <VideoPlayer
+                              src={entry.data.video}
+                              title={entry.data.titulo}
+                            />
+                          )}
+                        </>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section
+      id="contact"
+      class="border-t border-[var(--border)]"
+    >
+      <div class="mx-auto max-w-6xl px-5 py-12 sm:px-6 md:px-10 md:py-16">
+        <ContactForm />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

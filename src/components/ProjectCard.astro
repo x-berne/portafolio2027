@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Tag from "./Tag.astro";
+
+interface Props {
+  titulo: string;
+  tags?: string[];
+  imagen?: ImageMetadata;
+  cols?: 4 | 6;
+}
+
+const { titulo, tags = [], imagen, cols = 6 } = Astro.props;
+
+const spanClass =
+  cols === 4
+    ? "col-span-4 md:col-span-4 lg:col-span-4"
+    : "col-span-4 md:col-span-4 lg:col-span-6";
+---
+
+<article
+  class={`${spanClass} flex flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)] transition-shadow duration-150 hover:shadow-[var(--shadow-md)]`}
+>
+  {
+    imagen && (
+      <div class="overflow-hidden border-b border-[var(--border)] bg-[var(--surface-inset)]">
+        <Image
+          src={imagen}
+          alt={titulo}
+          class="h-auto w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    )
+  }
+
+  <div class="flex flex-1 flex-col gap-3 p-4 md:p-6">
+    <h2
+      class="font-[family-name:var(--font-display)] text-[length:var(--text-h2)] leading-[1.15] uppercase text-[var(--text)]"
+    >
+      {titulo}
+    </h2>
+
+    {
+      tags.length > 0 && (
+        <div class="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <Tag variant="square">{tag}</Tag>
+          ))}
+        </div>
+      )
+    }
+
+    <div
+      class="space-y-3 text-[length:var(--text-body)] leading-[1.6] text-[var(--text-muted)]"
+    >
+      <slot />
+    </div>
+  </div>
+</article>

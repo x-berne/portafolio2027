@@ -1,0 +1,32 @@
+---
+interface Props {
+  src: string;
+  poster?: string;
+  title?: string;
+}
+
+const { src, poster, title } = Astro.props;
+---
+
+<figure
+  class="col-span-4 md:col-span-8 lg:col-span-8 lg:col-start-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-inset)] shadow-[var(--shadow-sm)]"
+>
+  <video
+    src={src}
+    poster={poster}
+    controls
+    preload="metadata"
+    playsinline
+    aria-label={title ?? "Video del proyecto"}
+    class="block w-full"
+  >
+    Tu navegador no soporta la reproducción de video HTML5.
+  </video>
+  {
+    title && (
+      <figcaption class="border-t border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-[length:var(--text-caption)] text-[var(--text-muted)]">
+        {title}
+      </figcaption>
+    )
+  }
+</figure>

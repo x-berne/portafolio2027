@@ -1,0 +1,156 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Contame de tu proyecto",
+  description = "Si tienes una idea, marca o producto en mente, escríbeme con los detalles clave y te respondo a la brevedad.",
+} = Astro.props;
+---
+
+<div
+  class="grid grid-cols-4 gap-6 md:grid-cols-8 md:gap-8 lg:grid-cols-12 lg:gap-10"
+>
+  <div class="col-span-4 flex flex-col gap-3 md:col-span-8 lg:col-span-5">
+    <h1
+      class="font-[family-name:var(--font-display)] text-[length:var(--text-h1)] leading-[1.1] uppercase text-[var(--text)]"
+    >
+      {title}
+    </h1>
+    <p class="text-[length:var(--text-body)] leading-[1.6] text-[var(--text-muted)]">
+      {description}
+    </p>
+  </div>
+
+  <form
+    id="contact-form"
+    action="/api/contact"
+    method="POST"
+    class="col-span-4 flex flex-col gap-4 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-sm)] md:col-span-8 md:p-6 lg:col-span-7"
+  >
+    <!-- Honeypot anti-spam -->
+    <div class="hidden" aria-hidden="true">
+      <label for="website">Website</label>
+      <input
+        id="website"
+        name="website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label
+        for="nombre"
+        class="font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] uppercase tracking-[0.04em] text-[var(--text-muted)]"
+      >
+        Nombre *
+      </label>
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        required
+        autocomplete="name"
+        class="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[length:var(--text-body)] text-[var(--text)] transition-colors duration-150 focus:border-[var(--accent)]"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label
+        for="email"
+        class="font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] uppercase tracking-[0.04em] text-[var(--text-muted)]"
+      >
+        Email *
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        class="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[length:var(--text-body)] text-[var(--text)] transition-colors duration-150 focus:border-[var(--accent)]"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label
+        for="telefono"
+        class="font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] uppercase tracking-[0.04em] text-[var(--text-muted)]"
+      >
+        Contacto telefónico <span class="normal-case">(opcional)</span>
+      </label>
+      <input
+        id="telefono"
+        name="telefono"
+        type="tel"
+        autocomplete="tel"
+        class="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[length:var(--text-body)] text-[var(--text)] transition-colors duration-150 focus:border-[var(--accent)]"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label
+        for="mensaje"
+        class="font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] uppercase tracking-[0.04em] text-[var(--text-muted)]"
+      >
+        Mensaje *
+      </label>
+      <textarea
+        id="mensaje"
+        name="mensaje"
+        rows="4"
+        required
+        class="w-full resize-y rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-[length:var(--text-body)] text-[var(--text)] transition-colors duration-150 focus:border-[var(--accent)]"
+      ></textarea>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 pt-1">
+      <Button type="submit" variant="primary">Enviar mensaje</Button>
+      <p
+        id="contact-status"
+        role="status"
+        aria-live="polite"
+        class="font-[family-name:var(--font-mono)] text-[length:var(--text-meta)] text-[var(--text-muted)]"
+      >
+      </p>
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const statusEl = document.getElementById("contact-status");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) statusEl.textContent = "Enviando...";
+
+    try {
+      const data = Object.fromEntries(new FormData(form).entries());
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        form.reset();
+        if (statusEl) statusEl.textContent = "Mensaje enviado. ¡Gracias por escribir!";
+      } else {
+        if (statusEl) statusEl.textContent = "No se pudo enviar. Intenta nuevamente.";
+      }
+    } catch {
+      if (statusEl) statusEl.textContent = "Error de conexión. Intenta nuevamente.";
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+</script>
