@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import { SECCIONES } from "../content.config";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -10,7 +9,6 @@ import Tag from "../components/Tag.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import VideoPlayer from "../components/VideoPlayer.astro";
 import ContactForm from "../components/ContactForm.astro";
-import perfilImg from "../assets/perfil.png";
 
 const allProjects = await getCollection("projects");
 const projectsBySection = await Promise.all(
@@ -46,22 +44,10 @@ const skills = [
       class="mx-auto max-w-6xl px-5 py-12 sm:px-6 md:px-10 md:py-16"
     >
       <div class="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
-        <div
-          class="h-28 w-28 overflow-hidden rounded-full border-2 border-[var(--accent)] bg-[var(--surface-subtle)] shadow-[var(--shadow-sm)]"
-        >
-          <Image
-            src={perfilImg}
-            alt="Foto de perfil"
-            width={224}
-            height={224}
-            class="h-full w-full object-cover"
-          />
-        </div>
-
         <h1
           class="font-[family-name:var(--font-display)] text-[length:var(--text-display-xl)] leading-[1] uppercase text-[var(--text)]"
         >
-          Portafolios 2027
+          Hola, soy Berne
         </h1>
 
         <p
